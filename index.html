@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <link rel="icon" type="image/png" href="./icons/icon-192.png">
+
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="description" content="ابحث عن الأفلام والمسلسلات واكتشف منصات المشاهدة المتاحة في بلدك">
+    <title>أين أشاهد؟ | Where to Watch</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <span class="brand-icon">🎬</span>
+            <div>
+                <h1>أين أشاهد؟</h1>
+                <span>Where to Watch</span>
+            </div>
+        </div>
+
+        <button id="menuBtn" class="menu-btn"
+                aria-label="فتح القائمة"
+                aria-controls="sidebar"
+                aria-expanded="false">
+            ☰
+        </button>
+    </header>
+
+    <aside id="sidebar" class="sidebar" hidden>
+        <div class="sidebar-header">
+            <h2>القائمة</h2>
+            <button id="closeMenu" aria-label="إغلاق القائمة">✕</button>
+        </div>
+
+        <nav>
+            <button data-view="home">🏠 الرئيسية</button>
+            <button data-view="favorites">❤️ المفضلة</button>
+            <button data-view="watchlist">🔖 أشاهد لاحقاً</button>
+            <button data-view="history">🕒 سجل البحث</button>
+            <button data-view="about">ℹ️ عن التطبيق</button>
+        </nav>
+    </aside>
+
+    <div id="overlay" class="overlay" hidden></div>
+
+    <main class="container">
+
+        <section id="homeView">
+
+            <section class="hero">
+                <span class="hero-icon">🍿</span>
+
+                <h2>فيلمك المفضل، أين تجده؟</h2>
+
+                <p>
+                    ابحث عن أي فيلم أو مسلسل واكتشف
+                    منصات المشاهدة المتاحة في بلدك.
+                </p>
+
+                <form id="searchForm" class="search-box">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="اكتب اسم الفيلم أو المسلسل..."
+                        autocomplete="off"
+                        maxlength="150"
+                        minlength="2"
+                        aria-label="اسم الفيلم أو المسلسل"
+                        required
+                    >
+                    <button type="submit" id="searchBtn">
+                        🔍 بحث
+                    </button>
+                </form>
+
+                <div class="search-options">
+
+                    <select id="countrySelect" aria-label="الدولة">
+                        <option value="SA" selected>🇸🇦 السعودية</option>
+                        <option value="AE">🇦🇪 الإمارات</option>
+                        <option value="KW">🇰🇼 الكويت</option>
+                        <option value="QA">🇶🇦 قطر</option>
+                        <option value="BH">🇧🇭 البحرين</option>
+                        <option value="OM">🇴🇲 عمان</option>
+                        <option value="EG">🇪🇬 مصر</option>
+                        <option value="US">🇺🇸 أمريكا</option>
+                        <option value="GB">🇬🇧 بريطانيا</option>
+                    </select>
+
+                    <select id="typeFilter" aria-label="نوع المحتوى">
+                        <option value="all">جميع المحتويات</option>
+                        <option value="movie">أفلام</option>
+                        <option value="tv">مسلسلات</option>
+                    </select>
+
+                </div>
+            </section>
+
+            <section class="platforms">
+                <h3>اكتشف منصات المشاهدة</h3>
+
+                <div class="platform-list">
+                    <span class="platform netflix">NETFLIX</span>
+                    <span class="platform shahid">شاهد</span>
+                    <span class="platform prime">prime video</span>
+                    <span class="platform disney">Disney+</span>
+                    <span class="platform osn">OSN+</span>
+                    <span class="platform apple">Apple TV</span>
+                    <span class="platform starz">STARZPLAY</span>
+                </div>
+            </section>
+
+            <div id="loading" class="loading" role="status" hidden>
+                <div class="spinner"></div>
+                <p>جاري البحث عن النتائج...</p>
+            </div>
+
+            <div id="message" class="message" role="status" hidden></div>
+
+            <section id="resultsSection" hidden>
+                <div class="section-header">
+                    <h2>نتائج البحث</h2>
+                    <span id="resultsCount"></span>
+                </div>
+
+                <div id="resultsGrid" class="movies-grid"></div>
+            </section>
+
+        </section>
+
+        <section id="favoritesView" hidden>
+            <h2>❤️ المفضلة</h2>
+            <div id="favoritesGrid" class="movies-grid"></div>
+        </section>
+
+        <section id="watchlistView" hidden>
+            <h2>🔖 أشاهد لاحقاً</h2>
+            <div id="watchlistGrid" class="movies-grid"></div>
+        </section>
+
+        <section id="historyView" hidden>
+            <div class="section-header">
+                <h2>🕒 سجل البحث</h2>
+                <button id="clearHistory">مسح السجل</button>
+            </div>
+            <div id="historyList"></div>
+        </section>
+
+        <section id="aboutView" hidden>
+            <h2>عن التطبيق</h2>
+            <p>
+                أين أشاهد؟ تطبيق شخصي يساعدك في العثور
+                على الأفلام والمسلسلات ومنصات المشاهدة.
+            </p>
+            <p>
+                لا يستضيف التطبيق الأفلام أو المسلسلات،
+                وإنما يعرض معلومات توفرها على المنصات.
+            </p>
+            <p>
+                قد تتغير بيانات توفر المحتوى حسب الدولة والوقت.
+            </p>
+        </section>
+
+    </main>
+
+    <dialog id="detailsModal" class="modal">
+        <button id="closeModal" class="close-modal"
+                aria-label="إغلاق التفاصيل">✕</button>
+        <div id="detailsContent"></div>
+    </dialog>
+
+    <footer class="footer">
+        <h3>🎬 أين أشاهد؟</h3>
+
+        <p>دليلك الشخصي لمنصات الأفلام والمسلسلات</p>
+
+        <div class="credits">
+            <a href="https://www.themoviedb.org/"
+               target="_blank" rel="noopener noreferrer">
+                TMDB
+            </a>
+            <span>•</span>
+            <a href="https://www.justwatch.com/sa"
+               target="_blank" rel="noopener noreferrer">
+                JustWatch
+            </a>
+        </div>
+
+        <p class="disclaimer">
+            This product uses the TMDB API but is not
+            endorsed or certified by TMDB.
+        </p>
+
+        <p>بيانات منصات المشاهدة مقدمة من JustWatch</p>
+        <small>Where to Watch © 2026 — v1.0</small>
+    </footer>
+
+    <script src="app.js" defer></script>
+
+</body>
+</html>
